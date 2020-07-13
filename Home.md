@@ -111,6 +111,9 @@ $ ~/Desktop/0713/mysql-connector-c++-8.0.21-linux-glibc2.12-x86-64bit : tree
 
 ## 4. Build a application using this library.  
 
+To avoid issues, ensure that these factors are the same for your applications and Connector/C++ itself:
+>불필요한 이슈를 없애고자한다면, 당신의 application을 빌드할 때, mysql library를 컴파일했던 컴파일러의 버전까지 맞추어라.
+
 * /INFO_BIN  
 ```
 MySQL Connector/C++ Build Information
@@ -122,8 +125,14 @@ protobuf-version     :  3.6.1
 build-type           :  Release
 ssl-library          :  OpenSSL 1.1.1g
 mysql-version        :  8.0.21
-
 ```
+
+To compile Connector/C++ applications that use the legacy JDBC API.  
+>legacy JDBC API를 사용하는 application을 빌드할 때는 Boost header files가 필요하다.  
+
+
+
+
 
 
 
