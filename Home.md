@@ -130,6 +130,25 @@ mysql-version        :  8.0.21
 To compile Connector/C++ applications that use the legacy JDBC API.  
 >legacy JDBC API를 사용하는 application을 빌드할 때는 Boost header files가 필요하다.  
 
+* mysql connector 라이브러리가 boost library에 의존하고 있다.  
+```
+include/jdbc/mysql_connection.h
+
+#include "cppconn/connection.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/scoped_ptr.hpp>
+...
+```
+
+
+```
+./main: error while loading shared libraries: libmysqlcppconn.so.7: cannot open shared object file: No such file or directory
+```
+
+* 논문  
+
+
+https://patents.google.com/patent/US7631083B2/en
 
 
 
